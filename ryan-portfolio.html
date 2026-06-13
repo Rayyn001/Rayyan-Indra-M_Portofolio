@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayyan Indra — Full-Stack Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D10;
+    --bg-soft:#14171B;
+    --bg-card:#1B1F24;
+    --border:#2A2F36;
+    --text:#ECECEA;
+    --text-dim:#9098A1;
+    --accent:#FF7A59;
+    --accent-2:#6EE7B7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+  }
+  h1,h2,h3{font-family:'Sora',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .accent{color:var(--accent);}
+
+  /* nav */
+  nav{
+    position:sticky;top:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 6%;
+    background:rgba(11,13,16,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  nav .logo{font-family:'Sora',sans-serif;font-weight:700;font-size:1.15rem;}
+  nav .logo span{color:var(--accent);}
+  .nav-right{display:flex;align-items:center;gap:30px;}
+  nav ul{display:flex;gap:30px;list-style:none;}
+  nav a{
+    font-family:'JetBrains Mono',monospace;font-size:0.82rem;
+    color:var(--text-dim);text-decoration:none;transition:color .2s;
+  }
+  nav a:hover, nav a:focus-visible{color:var(--accent);}
+  .lang-btn{
+    font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:600;
+    background:transparent;border:1px solid var(--border);color:var(--text);
+    padding:6px 12px;border-radius:20px;cursor:pointer;transition:all .2s;
+    letter-spacing:0.05em;
+  }
+  .lang-btn:hover, .lang-btn:focus-visible{border-color:var(--accent);color:var(--accent);}
+
+  /* hero */
+  .hero{
+    min-height:88vh;display:flex;flex-direction:column;justify-content:center;
+    padding:0 6%;position:relative;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(255,122,89,0.10), transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(110,231,183,0.07), transparent 40%);
+  }
+  .hero .status{
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;color:var(--accent-2);
+    display:flex;align-items:center;gap:10px;margin-bottom:24px;
+  }
+  .hero .status .dot{
+    width:8px;height:8px;border-radius:50%;background:var(--accent-2);
+    animation:pulse 1.8s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .hero h1{
+    font-size:clamp(3rem,11vw,7rem);font-weight:800;line-height:1;
+    letter-spacing:-0.02em;
+  }
+  .hero h2{
+    font-size:clamp(1.1rem,3vw,1.6rem);color:var(--text-dim);font-weight:500;
+    margin-top:18px;max-width:36ch;
+  }
+  .hero .lede{margin-top:24px;color:var(--text-dim);max-width:52ch;font-size:1rem;}
+  .hero .scroll-cue{
+    margin-top:60px;font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    color:var(--text-dim);display:flex;align-items:center;gap:10px;
+  }
+  .hero .scroll-cue::after{
+    content:"";width:1px;height:32px;background:var(--border);
+    animation:drop 2s infinite;
+  }
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+  /* sections */
+  section{padding:90px 6%;}
+  .section-label{
+    font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--accent);
+    letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;
+  }
+  .section-title{font-size:clamp(1.8rem,4.5vw,2.6rem);font-weight:700;margin-bottom:46px;max-width:18ch;}
+
+  /* expertise */
+  .expertise-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .exp-card{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+    padding:30px;transition:border-color .2s, transform .2s;
+  }
+  .exp-card:hover{border-color:var(--accent);transform:translateY(-4px);}
+  .exp-card .icon{font-size:1.6rem;margin-bottom:18px;}
+  .exp-card h3{font-size:1.15rem;margin-bottom:10px;}
+  .exp-card p{font-size:0.9rem;color:var(--text-dim);}
+
+  /* featured project */
+  .featured{
+    background:linear-gradient(135deg, rgba(255,122,89,0.08), rgba(110,231,183,0.05));
+    border:1px solid var(--border);border-radius:16px;
+    padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+  }
+  .featured .swatch{
+    height:220px;border-radius:10px;
+    background:linear-gradient(135deg,#1C2B3A,#8B6347,#D4E8C2);
+  }
+  .featured .label{font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent-2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;}
+  .featured h3{font-size:2rem;margin-bottom:14px;}
+  .featured p{color:var(--text-dim);margin-bottom:20px;}
+  .featured .tags{display:flex;gap:8px;flex-wrap:wrap;}
+  .featured .tags span{
+    font-family:'JetBrains Mono',monospace;font-size:0.75rem;
+    background:var(--bg-soft);border:1px solid var(--border);
+    padding:5px 12px;border-radius:20px;color:var(--text-dim);
+  }
+
+  /* work grid */
+  .filters{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap;}
+  .filters button{
+    font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+    background:transparent;border:1px solid var(--border);color:var(--text-dim);
+    padding:8px 18px;border-radius:20px;cursor:pointer;transition:all .2s;
+  }
+  .filters button.active, .filters button:hover{
+    border-color:var(--accent);color:var(--accent);
+  }
+  .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .work-card{
+    background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+    overflow:hidden;transition:transform .2s, border-color .2s;
+  }
+  .work-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+  .work-card .thumb{height:140px;}
+  .work-card .body{padding:24px;}
+  .work-card .cat{
+    font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--accent-2);
+    text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;
+  }
+  .work-card h3{font-size:1.1rem;margin-bottom:8px;}
+  .work-card p{font-size:0.88rem;color:var(--text-dim);}
+  .work-card.hidden{display:none;}
+  .proj-link{
+    display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+    font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+    color:var(--accent);text-decoration:none;
+  }
+  .proj-link:hover, .proj-link:focus-visible{text-decoration:underline;}
+
+  /* journey timeline */
+  .timeline{position:relative;max-width:760px;}
+  .timeline::before{
+    content:"";position:absolute;left:18px;top:0;bottom:0;width:1px;background:var(--border);
+  }
+  .t-item{position:relative;padding-left:56px;margin-bottom:40px;}
+  .t-item:last-child{margin-bottom:0;}
+  .t-item::before{
+    content:"";position:absolute;left:11px;top:4px;width:15px;height:15px;
+    border-radius:50%;background:var(--bg);border:2px solid var(--accent);
+  }
+  .t-item .year{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--accent);
+    margin-bottom:6px;letter-spacing:0.1em;
+  }
+  .t-item h3{font-size:1.1rem;margin-bottom:6px;}
+  .t-item p{font-size:0.9rem;color:var(--text-dim);}
+
+  /* contact */
+  .contact-wrap{
+    border:1px solid var(--border);border-radius:16px;padding:60px 6%;text-align:center;
+    background:radial-gradient(circle at 50% 0%, rgba(255,122,89,0.08), transparent 60%);
+  }
+  .contact-wrap h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:16px;}
+  .contact-wrap p{color:var(--text-dim);max-width:46ch;margin:0 auto 32px;}
+  .contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;font-size:0.85rem;text-decoration:none;
+    padding:13px 24px;border-radius:30px;border:1px solid var(--border);color:var(--text);
+    transition:all .2s;
+  }
+  .contact-links a.primary{background:var(--accent);color:#0B0D10;border-color:var(--accent);font-weight:600;}
+  .contact-links a:hover{border-color:var(--accent);color:var(--accent);}
+  .contact-links a.primary:hover{opacity:0.9;color:#0B0D10;}
+
+  footer{
+    text-align:center;padding:36px 6%;font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;color:var(--text-dim);
+  }
+
+  @media (max-width:760px){
+    nav ul{gap:16px;}
+    nav ul li:nth-child(2), nav ul li:nth-child(4){display:none;}
+    .featured{grid-template-columns:1fr;padding:30px;}
+    .featured .swatch{height:160px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .hero .status .dot, .hero .scroll-cue::after{animation:none;}
+  }
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Rayn<span>.dev</span></div>
+  <div class="nav-right">
+    <ul>
+      <li><a href="#home">// home</a></li>
+      <li><a href="#expertise">// expertise</a></li>
+      <li><a href="#work">// work</a></li>
+      <li><a href="#journey">// journey</a></li>
+      <li><a href="#contact">// contact</a></li>
+    </ul>
+    <button class="lang-btn" id="lang-toggle">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="status"><span class="dot"></span> <span data-i18n="hero-status">tersedia untuk proyek freelance</span></div>
+  <h1>Rayyan Indra.</h1>
+  <h2 data-i18n="hero-h2">Mahasiswa Informatika · Full-Stack Web Developer</h2>
+  <p class="lede" data-i18n="hero-lede">
+    Membangun website dan aplikasi dari frontend sampai database, dengan
+    fokus pada produk untuk UMKM — e-commerce, marketplace, dan sistem
+    rekomendasi. Berbasis di Yogyakarta, Indonesia.
+  </p>
+  <div class="scroll-cue" data-i18n="hero-scroll">scroll untuk lihat karya</div>
+</header>
+
+<section id="expertise">
+  <div class="section-label">// expertise</div>
+  <h2 class="section-title" data-i18n="expertise-title">Apa yang saya kerjakan</h2>
+  <div class="expertise-grid">
+    <div class="exp-card">
+      <div class="icon">▣</div>
+      <h3>Frontend Development</h3>
+      <p data-i18n="exp1-desc">HTML, CSS, JavaScript, dan React untuk membangun tampilan yang rapi, responsif, dan enak dipakai di HP maupun desktop.</p>
+    </div>
+    <div class="exp-card">
+      <div class="icon">▢</div>
+      <h3>Backend &amp; Database</h3>
+      <p data-i18n="exp2-desc">PHP (Native MVC), MySQL, dan Node.js/Express untuk membangun sistem di balik tampilan — autentikasi, CRUD, dan koneksi data.</p>
+    </div>
+    <div class="exp-card">
+      <div class="icon">◇</div>
+      <h3>UI/UX Design</h3>
+      <p data-i18n="exp3-desc">Merancang alur dan tampilan aplikasi di Figma sebelum masuk ke tahap coding, termasuk untuk kompetisi desain.</p>
+    </div>
+  </div>
+</section>
+
+<section id="featured-work" style="padding-top:0;">
+  <div class="section-label">// featured project</div>
+  <div class="featured">
+    <div class="swatch"></div>
+    <div>
+      <div class="label" data-i18n="featured-label">E-commerce · UMKM Fashion</div>
+      <h3>STILÉ</h3>
+      <p data-i18n="featured-desc" data-i18n-html="true">
+        Platform e-commerce fashion untuk UMKM lokal — frontend statis yang
+        terhubung ke database MySQL melalui bridge <span class="mono">api.php</span>,
+        dengan sistem warna custom (navy, brown, cream, soft green) yang
+        dirancang khusus untuk brand.
+      </p>
+      <div class="tags">
+        <span>HTML/CSS/JS</span><span>PHP</span><span>MySQL</span><span>XAMPP</span>
+      </div>
+      
+        <a href="https://stile-recommended-umkm-website-main.freedev.app/?i=1" target="_blank" rel="noopener" class="proj-link" data-i18n="link-visit">Lihat Project →</a>
+        <a href="https://github.com/Rayyn001/STILE-Recommended-UMKM-Website" target="_blank" rel="noopener" class="proj-link" data-i18n="link-code">Lihat Kode →</a>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-label">// work</div>
+  <h2 class="section-title" data-i18n="work-title">Proyek lainnya</h2>
+  <div class="filters">
+    <button class="active" data-filter="all" data-i18n="filter-all">Semua</button>
+    <button data-filter="webdev">Web Dev</button>
+    <button data-filter="uiux">UI/UX</button>
+    <button data-filter="backend">Backend</button>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-card" data-cat="webdev">
+      <div class="thumb" style="background:linear-gradient(135deg,#C7704A,#2E3A46);"></div>
+      <div class="body">
+        <div class="cat" data-i18n="card1-cat">Sistem Pendaftaran</div>
+        <h3>Pendaftaran Mahasiswa</h3>
+        <p data-i18n="card1-desc">Website statis untuk sistem pendaftaran mahasiswa — terdiri dari halaman pendaftaran, profil, menu, dan navigasi multi-halaman, dibangun dengan HTML.</p>
+        <a href="https://github.com/Rayyn001/pendaftaran-mahasiwa126" target="_blank" rel="noopener" class="proj-link" data-i18n="link-code">Lihat Kode →</a>
+        <a href="https://pendaftaran-m.netlify.app/" target="_blank" rel="noopener" class="proj-link" data-i18n="link-visit">Lihat Project →</a>
+      </div>
+    </div>
+
+    <div class="work-card" data-cat="webdev backend">
+      <div class="thumb" style="background:linear-gradient(135deg,#6EE7B7,#1E3A5F);"></div>
+      <div class="body">
+        <div class="cat" data-i18n="card2-cat">Web App · Data Iklim</div>
+        <h3>Climate</h3>
+        <p data-i18n="card2-desc">Aplikasi web untuk mengelola dan menampilkan data iklim, dengan backend Python (Flask) dan database SQL, serta frontend HTML/CSS/JS.</p>
+        <a href="https://agent-6a2d949c0b290325a48bc834--climate-rayn.netlify.app/" target="_blank" rel="noopener" class="proj-link" data-i18n="link-visit">Lihat Project →</a>
+        <a href="https://github.com/Rayyn001/climate" target="_blank" rel="noopener" class="proj-link" data-i18n="link-code">Lihat Kode →</a>
+      </div>
+    </div>
+
+    <div class="work-card" data-cat="uiux">
+      <div class="thumb" style="background:linear-gradient(135deg,#1E3A5F,#FF7A59);"></div>
+      <div class="body">
+        <div class="cat" data-i18n="card3-cat">UI/UX · IN-FEST 2026</div>
+        <h3>KampusConnect</h3>
+        <p data-i18n="card3-desc">Mockup mobile app kategori edukasi — lima layar dengan sistem warna navy/biru, untuk kompetisi UI/UX antar kampus.</p>
+        <a href="https://www.figma.com/design/a4zViqe0Dwc6wevPv31wnk/Untitled?node-id=0-1&t=zdAajke1w2i7wjAi-1" target="_blank" rel="noopener" class="proj-link" data-i18n="link-figma">Lihat di Figma →</a>
+      </div>
+    </div>
+
+    <div class="work-card" data-cat="webdev">
+      <div class="thumb" style="background:linear-gradient(135deg,#D4E8C2,#1C2B3A);"></div>
+      <div class="body">
+        <div class="cat" data-i18n="card4-cat">Web Design · SEFEST26</div>
+        <h3>EcoTrack</h3>
+        <p data-i18n="card4-desc">Smart Waste Tracker — website statis untuk kompetisi desain web, dibangun dengan HTML/CSS/JS murni dan tampilan responsif.</p>
+        <a href="https://agent-6a2d93bb12540884d8a1b--cool-kataifi-096dbe.netlify.app/" target="_blank" rel="noopener" class="proj-link" data-i18n="link-visit">Lihat Project →</a>
+        <a href="https://github.com/Rayyn001/lacak_sampahmu_EcoTrack" target="_blank" rel="noopener" class="proj-link" data-i18n="link-code">Lihat Kode →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="journey">
+  <div class="section-label">// journey</div>
+  <h2 class="section-title" data-i18n="journey-title">Perjalanan singkat</h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="year" data-i18n="t1-year">2026 — Saat ini</div>
+      <h3 data-i18n="t1-title">Mahasiswa Informatika, UTY</h3>
+      <p data-i18n="t1-desc">Fokus pada mata kuliah software engineering, machine learning, dan rekayasa web sambil membangun proyek-proyek untuk UMKM.</p>
+    </div>
+    <div class="t-item">
+      <div class="year">2026</div>
+      <h3 data-i18n="t2-title">Kompetisi IN-FEST &amp; SEFEST26</h3>
+      <p data-i18n="t2-desc">Berpartisipasi dalam kompetisi UI/UX (KampusConnect) dan web design (EcoTrack) tingkat kampus.</p>
+    </div>
+    <div class="t-item">
+      <div class="year">2026</div>
+      <h3 data-i18n="t3-title">Proyek STILÉ &amp; PasarLokal</h3>
+      <p data-i18n="t3-desc">Membangun dua proyek full-stack — e-commerce fashion UMKM dan marketplace lokal — dari frontend hingga database.</p>
+    </div>
+    <div class="t-item">
+      <div class="year" data-i18n="t4-year">Sekarang</div>
+      <h3 data-i18n="t4-title">freelance</h3>
+      <p data-i18n="t4-desc">Membuka diri untuk proyek website kecil — landing page, company profile, hingga web app sederhana.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap">
+    <h2 data-i18n="contact-title">Mari kerja bareng.</h2>
+    <p data-i18n="contact-desc">Terbuka untuk proyek freelance, magang, atau sekadar diskusi soal web development.</p>
+    <div class="contact-links">
+      <a href="mailto:email-rayyanindramardhani@gmail.com" class="primary" data-i18n="contact-email">Kirim Email</a>
+      <a href="https://wa.me/62xxxxxxxxxx">WhatsApp</a>
+      <a href="https://github.com/Rayyn001">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Rayyan Indra — BUILT WITH HTML/CSS/JS
+</footer>
+
+<script>
+  // work filters
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('.work-card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.cat.includes(filter)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // language toggle
+  const translations = {
+    "hero-status": { id: "tersedia untuk proyek freelance", en: "available for freelance projects" },
+    "hero-h2": { id: "Mahasiswa Informatika · Full-Stack Web Developer", en: "Informatics Student · Full-Stack Web Developer" },
+    "hero-lede": { id: "Membangun website dan aplikasi dari frontend sampai database, dengan fokus pada produk untuk UMKM — e-commerce, marketplace, dan sistem rekomendasi. Berbasis di Yogyakarta, Indonesia.", en: "I build websites and applications from frontend to database, focused on products for small businesses — e-commerce, marketplaces, and recommendation systems. Based in Yogyakarta, Indonesia." },
+    "hero-scroll": { id: "scroll untuk lihat karya", en: "scroll to see my work" },
+    "expertise-title": { id: "Apa yang saya kerjakan", en: "What I do" },
+    "exp1-desc": { id: "HTML, CSS, JavaScript, dan React untuk membangun tampilan yang rapi, responsif, dan enak dipakai di HP maupun desktop.", en: "HTML, CSS, JavaScript, and React to build clean, responsive interfaces that work well on mobile and desktop." },
+    "exp2-desc": { id: "PHP (Native MVC), MySQL, dan Node.js/Express untuk membangun sistem di balik tampilan — autentikasi, CRUD, dan koneksi data.", en: "PHP (Native MVC), MySQL, and Node.js/Express to build what runs behind the interface — authentication, CRUD, and data connections." },
+    "exp3-desc": { id: "Merancang alur dan tampilan aplikasi di Figma sebelum masuk ke tahap coding, termasuk untuk kompetisi desain.", en: "Designing app flows and interfaces in Figma before moving into development, including for design competitions." },
+    "featured-label": { id: "E-commerce · UMKM Fashion", en: "E-commerce · Local Fashion Brand" },
+    "featured-desc": {
+      id: 'Platform e-commerce fashion untuk UMKM lokal — frontend statis yang terhubung ke database MySQL melalui bridge <span class="mono">api.php</span>, dengan sistem warna custom (navy, brown, cream, soft green) yang dirancang khusus untuk brand.',
+      en: 'An e-commerce platform for a local fashion brand — a static frontend connected to a MySQL database through an <span class="mono">api.php</span> bridge, with a custom color system (navy, brown, cream, soft green) designed specifically for the brand.'
+    },
+    "work-title": { id: "Proyek lainnya", en: "Other Projects" },
+    "filter-all": { id: "Semua", en: "All" },
+    "card1-desc": { id: "Aplikasi marketplace berbasis PHP Native MVC — struktur model-view-controller, koneksi database, dan alur transaksi untuk penjual & pembeli lokal.", en: "A marketplace app built with PHP Native MVC — model-view-controller structure, database connections, and a transaction flow for local sellers and buyers." },
+    "card2-desc": { id: "Sistem rekomendasi produk fashion untuk UMKM dengan content-based filtering, backend hybrid Express.js + Flask.", en: "A fashion product recommendation system for small businesses using content-based filtering, with a hybrid Express.js + Flask backend." },
+    "card3-desc": { id: "Mockup mobile app kategori edukasi — lima layar dengan sistem warna navy/biru, untuk kompetisi UI/UX antar kampus.", en: "A mobile app mockup in the education category — five screens with a navy/blue color system, made for an inter-campus UI/UX competition." },
+    "card4-desc": { id: "Smart Waste Tracker — website statis untuk kompetisi desain web, dibangun dengan HTML/CSS/JS murni dan tampilan responsif.", en: "Smart Waste Tracker — a static website for a web design competition, built with plain HTML/CSS/JS and a responsive layout." },
+    "journey-title": { id: "Perjalanan singkat", en: "A Quick Timeline" },
+    "t1-year": { id: "2026 — Saat ini", en: "2026 — Present" },
+    "t1-title": { id: "Mahasiswa Informatika, UTY", en: "Informatics Student at UTY" },
+    "t1-desc": { id: "Fokus pada mata kuliah software engineering, machine learning, dan rekayasa web sambil membangun proyek-proyek untuk UMKM.", en: "Focusing on software engineering, machine learning, and web development coursework while building projects for small businesses." },
+    "t2-title": { id: "Kompetisi IN-FEST &amp; SEFEST26", en: "IN-FEST &amp; SEFEST26 Competitions" },
+    "t2-desc": { id: "Berpartisipasi dalam kompetisi UI/UX (KampusConnect) dan web design (EcoTrack) tingkat kampus.", en: "Took part in UI/UX (KampusConnect) and web design (EcoTrack) competitions at the campus level." },
+    "t3-title": { id: "Proyek STILÉ &amp; PasarLokal", en: "STILÉ &amp; PasarLokal Projects" },
+    "t3-desc": { id: "Membangun dua proyek full-stack — e-commerce fashion UMKM dan marketplace lokal — dari frontend hingga database.", en: "Built two full-stack projects — a fashion e-commerce site for small businesses and a local marketplace — from frontend to database." },
+    "t4-year": { id: "Sekarang", en: "Now" },
+    "t4-title": { id: "Mulai freelance", en: "Starting freelance work" },
+    "t4-desc": { id: "Membuka diri untuk proyek website kecil — landing page, company profile, hingga web app sederhana.", en: "Open to small website projects — landing pages, company profiles, and simple web apps." },
+    "contact-title": { id: "Mari kerja bareng.", en: "Let's work together." },
+    "contact-desc": { id: "Terbuka untuk proyek freelance, magang, atau sekadar diskusi soal web development.", en: "Open to freelance projects, internships, or just a chat about web development." },
+    "contact-email": { id: "Kirim Email", en: "Send Email" },
+    "link-visit": { id: "Lihat Project →", en: "View Project →" },
+    "link-code": { id: "Lihat Kode →", en: "View Code →" },
+    "link-figma": { id: "Lihat di Figma →", en: "View on Figma →" }
+  };
+
+  let currentLang = 'id';
+  const toggleBtn = document.getElementById('lang-toggle');
+
+  function applyLang(lang){
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.dataset.i18n;
+      const entry = translations[key];
+      if (!entry) return;
+      if (el.dataset.i18nHtml === 'true') {
+        el.innerHTML = entry[lang];
+      } else {
+        el.textContent = entry[lang];
+      }
+    });
+    document.documentElement.lang = lang;
+    toggleBtn.textContent = lang === 'id' ? 'EN' : 'ID';
+    currentLang = lang;
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    applyLang(currentLang === 'id' ? 'en' : 'id');
+  });
+</script>
+
+</body>
+</html>
